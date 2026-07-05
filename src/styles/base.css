@@ -1,0 +1,101 @@
+/* Selawik: Microsoft's open (SIL OFL) font, metrically compatible with
+   Segoe UI. Used as the fallback when real Segoe UI isn't installed, so the
+   UI matches Windows 7 typography on Linux/other systems. */
+@font-face {
+  font-family: 'Selawik';
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url('../assets/fonts/selawik-light.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Selawik';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('../assets/fonts/selawik-regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Selawik';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('../assets/fonts/selawik-semibold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Selawik';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('../assets/fonts/selawik-bold.woff2') format('woff2');
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --taskbar-h: 48px;
+  --font-ui: 'Segoe UI', 'SegoeUI', 'Selawik', Tahoma, 'Helvetica Neue', Arial, sans-serif;
+  /* Aero glass tint, adjustable from Control Panel later */
+  --glass-r: 116;
+  --glass-g: 184;
+  --glass-b: 252;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: #000;
+  cursor: url('../assets/cursors/default.png') 4 4, default;
+  user-select: none;
+  -webkit-user-select: none;
+  background: #000;
+}
+
+input,
+textarea,
+[contenteditable] {
+  user-select: text;
+  -webkit-user-select: text;
+  font-family: var(--font-ui);
+}
+
+button {
+  font-family: var(--font-ui);
+  border: none;
+  background: none;
+  cursor: url('../assets/cursors/default.png') 4 4, default;
+}
+
+::-webkit-scrollbar {
+  width: 17px;
+  height: 17px;
+}
+::-webkit-scrollbar-track {
+  background: #f0f0f0;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #cdcdcd, #a6a6a6);
+  border: 1px solid #979797;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #dbeaf9, #a7c8e8);
+  border-color: #3c7fb1;
+}
+::-webkit-scrollbar-corner {
+  background: #f0f0f0;
+}
