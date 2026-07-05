@@ -1,0 +1,320 @@
+/* ---- Aero Glass window chrome ---- */
+
+.win7-window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px 6px 0 0;
+  padding: 0 6px 6px;
+  min-width: 120px;
+  min-height: 40px;
+  backdrop-filter: blur(12px) saturate(1.6);
+  -webkit-backdrop-filter: blur(12px) saturate(1.6);
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.4) 9%,
+      rgba(255, 255, 255, 0.06) 17%,
+      rgba(255, 255, 255, 0) 30%,
+      rgba(255, 255, 255, 0.28) 55%,
+      rgba(255, 255, 255, 0) 72%,
+      rgba(255, 255, 255, 0.18) 92%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.42) 0px,
+      rgba(255, 255, 255, 0.16) 16px,
+      rgba(255, 255, 255, 0.02) 29px,
+      rgba(255, 255, 255, 0.06) 100%
+    ),
+    rgba(var(--glass-r), var(--glass-g), var(--glass-b), 0.62);
+  box-shadow:
+    0 0 0 1px rgba(9, 22, 41, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 12px 34px rgba(0, 0, 0, 0.45);
+}
+
+.win7-window:not(.active) {
+  backdrop-filter: blur(12px) saturate(0.7);
+  -webkit-backdrop-filter: blur(12px) saturate(0.7);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.45) 0px,
+      rgba(255, 255, 255, 0.2) 16px,
+      rgba(255, 255, 255, 0.08) 29px,
+      rgba(255, 255, 255, 0.1) 100%
+    ),
+    rgba(196, 205, 218, 0.6);
+  box-shadow:
+    0 0 0 1px rgba(40, 50, 65, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 3px 9px rgba(0, 0, 0, 0.28),
+    0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.win7-window.maximized,
+.win7-window.snapped {
+  border-radius: 0;
+}
+
+/* transitions only while .anim is set (state changes, never gestures) */
+.win7-window.anim {
+  transition:
+    transform 0.22s ease,
+    opacity 0.22s ease,
+    left 0.18s ease,
+    top 0.18s ease,
+    width 0.18s ease,
+    height 0.18s ease;
+}
+
+.win7-window.minimized {
+  transform: translate3d(0, 55vh, 0) scale(0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* one-shot grow/fade when a window first opens */
+.win7-window.opening {
+  animation: win-open 0.17s ease-out;
+  transform-origin: center center;
+}
+
+@keyframes win-open {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---- title bar ---- */
+
+.win-titlebar {
+  display: flex;
+  align-items: center;
+  height: 29px;
+  padding: 0 4px 0 3px;
+  flex: none;
+  touch-action: none;
+}
+
+.win-icon {
+  width: 16px;
+  height: 16px;
+  margin: 0 5px 0 4px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.win-icon svg {
+  display: block;
+}
+
+.win-title {
+  font-size: 12px;
+  color: #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* white halo behind caption text, as on real glass */
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 1),
+    0 0 10px rgba(255, 255, 255, 1),
+    0 0 4px rgba(255, 255, 255, 1),
+    1px 1px 3px rgba(255, 255, 255, 1);
+  padding-right: 120px; /* keep clear of caption buttons */
+}
+
+/* ---- caption buttons ---- */
+
+.win-caption-buttons {
+  position: absolute;
+  top: -1px;
+  right: 6px;
+  display: flex;
+  z-index: 6;
+}
+
+.cap-btn {
+  width: 29px;
+  height: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(24, 41, 64, 0.6);
+  border-top: 1px solid rgba(24, 41, 64, 0.35);
+  border-right-width: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0.18) 45%,
+      rgba(20, 40, 70, 0.15) 50%,
+      rgba(255, 255, 255, 0.16) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 1px 0 0 rgba(255, 255, 255, 0.25),
+    inset -1px 0 0 rgba(255, 255, 255, 0.25);
+}
+
+.cap-btn svg {
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.7));
+}
+
+.cap-min {
+  border-bottom-left-radius: 4px;
+}
+
+.cap-close {
+  width: 47px;
+  border-right-width: 1px;
+  border-bottom-right-radius: 4px;
+}
+
+.cap-btn.cap-min:hover,
+.cap-btn.cap-max:hover {
+  background:
+    radial-gradient(
+      ellipse 120% 90% at 50% 100%,
+      rgba(180, 225, 255, 0.95) 0%,
+      rgba(96, 160, 220, 0.75) 45%,
+      rgba(40, 90, 150, 0.4) 75%,
+      rgba(255, 255, 255, 0.3) 100%
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.1));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 7px rgba(120, 190, 255, 0.8);
+}
+
+.cap-btn.cap-min:active,
+.cap-btn.cap-max:active {
+  background:
+    radial-gradient(
+      ellipse 120% 90% at 50% 100%,
+      rgba(110, 165, 215, 0.95) 0%,
+      rgba(50, 100, 160, 0.85) 55%,
+      rgba(20, 55, 100, 0.6) 100%
+    );
+  box-shadow: inset 0 2px 4px rgba(0, 20, 45, 0.55);
+}
+
+.cap-close:hover {
+  background:
+    radial-gradient(
+      ellipse 130% 95% at 50% 100%,
+      #ffc2a8 0%,
+      #f0715a 40%,
+      #d23c2a 70%,
+      #8f1a10 100%
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.05));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 0 9px rgba(235, 90, 60, 0.95);
+}
+
+.cap-close:active {
+  background:
+    radial-gradient(ellipse 130% 95% at 50% 100%, #e0674d 0%, #a52a1a 55%, #6d130a 100%);
+  box-shadow: inset 0 2px 4px rgba(60, 5, 0, 0.6);
+}
+
+.win7-window:not(.active) .cap-btn {
+  opacity: 0.8;
+}
+
+.win7-window:not(.active) .cap-btn:hover {
+  opacity: 1;
+}
+
+/* ---- content ---- */
+
+.win-content {
+  flex: 1;
+  min-height: 0;
+  background: #f0f0f0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 0 0 1px rgba(20, 35, 58, 0.7),
+    0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+/* ---- resize handles ---- */
+
+.rs {
+  position: absolute;
+  z-index: 7;
+  touch-action: none;
+}
+
+.rs-n {
+  top: -3px;
+  left: 10px;
+  right: 10px;
+  height: 7px;
+  cursor: url('../assets/cursors/size_ver.png') 16 16, n-resize;
+}
+.rs-s {
+  bottom: -3px;
+  left: 10px;
+  right: 10px;
+  height: 7px;
+  cursor: url('../assets/cursors/size_ver.png') 16 16, s-resize;
+}
+.rs-e {
+  right: -3px;
+  top: 10px;
+  bottom: 10px;
+  width: 7px;
+  cursor: url('../assets/cursors/size_hor.png') 16 16, e-resize;
+}
+.rs-w {
+  left: -3px;
+  top: 10px;
+  bottom: 10px;
+  width: 7px;
+  cursor: url('../assets/cursors/size_hor.png') 16 16, w-resize;
+}
+.rs-ne {
+  top: -3px;
+  right: -3px;
+  width: 14px;
+  height: 14px;
+  cursor: url('../assets/cursors/size_bdiag.png') 16 16, ne-resize;
+}
+.rs-nw {
+  top: -3px;
+  left: -3px;
+  width: 14px;
+  height: 14px;
+  cursor: url('../assets/cursors/size_fdiag.png') 16 16, nw-resize;
+}
+.rs-se {
+  bottom: -3px;
+  right: -3px;
+  width: 14px;
+  height: 14px;
+  cursor: url('../assets/cursors/size_fdiag.png') 16 16, se-resize;
+}
+.rs-sw {
+  bottom: -3px;
+  left: -3px;
+  width: 14px;
+  height: 14px;
+  cursor: url('../assets/cursors/size_bdiag.png') 16 16, sw-resize;
+}
