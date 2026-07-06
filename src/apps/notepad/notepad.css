@@ -1,0 +1,72 @@
+.notepad {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #fff;
+}
+
+.np-text {
+  flex: 1;
+  min-height: 0;
+  resize: none;
+  border: none;
+  outline: none;
+  padding: 4px 6px;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #000;
+  background: #fff;
+  white-space: pre-wrap;
+}
+
+.np-text.nowrap {
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.np-status {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  height: 21px;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 11px;
+  color: #333;
+  background: linear-gradient(180deg, #f4f6f8, #e8ebee);
+  border-top: 1px solid #d8dde3;
+}
+
+.np-prompt {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(240, 240, 240, 0.55);
+}
+
+.np-prompt-box {
+  width: 320px;
+  padding: 16px 14px 12px;
+  border: 1px solid rgba(20, 40, 66, 0.85);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+}
+
+.np-prompt-text {
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.np-prompt-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

@@ -1,0 +1,23 @@
+.menu-bar {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  height: 22px;
+  padding: 0 2px;
+  background: linear-gradient(180deg, #fdfdfd, #f0f2f5);
+  border-bottom: 1px solid #d8dde3;
+}
+
+.menu-bar-btn {
+  padding: 0 8px;
+  font-size: 12px;
+  color: #1e1e1e;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+}
+
+.menu-bar-btn:hover {
+  background: linear-gradient(180deg, #f0f7fd, #d7e8f7);
+  border-color: #a8c8e8;
+}
