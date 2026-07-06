@@ -1,0 +1,241 @@
+.fd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1450000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.fd-dialog {
+  position: relative;
+  width: 560px;
+  border-radius: 6px 6px 3px 3px;
+  border: 1px solid rgba(20, 40, 66, 0.85);
+  background: #f0f0f0;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.fd-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  padding: 0 6px 0 10px;
+  font-size: 12px;
+  color: #1e1e1e;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.35) 45%, rgba(255, 255, 255, 0.15)),
+    rgba(var(--glass-r), var(--glass-g), var(--glass-b), 0.55);
+}
+
+.fd-addr-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+}
+
+.fd-up {
+  width: 26px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2c5f93;
+  border: 1px solid #98a8b8;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fcfcfc, #e8ecf0);
+}
+
+.fd-up:disabled {
+  color: #aab4be;
+}
+
+.fd-up:not(:disabled):hover {
+  border-color: #5a93c4;
+}
+
+.fd-addr {
+  flex: 1;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 12px;
+  border: 1px solid #98a8b8;
+  border-radius: 3px;
+  background: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fd-body {
+  display: flex;
+  gap: 8px;
+  height: 250px;
+  padding: 0 10px;
+}
+
+.fd-side {
+  width: 130px;
+  flex: none;
+  overflow-y: auto;
+  border: 1px solid #cfd6dd;
+  border-radius: 3px;
+  background: #fafbfc;
+  padding: 4px;
+}
+
+.fd-side-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 6px;
+  font-size: 12px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+
+.fd-side-item:hover {
+  background: #eaf2fa;
+}
+
+.fd-side-item.cur {
+  background: linear-gradient(180deg, #f2f7fd, #d5e5f6);
+  border-color: #a8c8e8;
+}
+
+.fd-list {
+  flex: 1;
+  overflow-y: auto;
+  border: 1px solid #cfd6dd;
+  border-radius: 3px;
+  background: #fff;
+  padding: 3px;
+}
+
+.fd-empty {
+  padding: 10px;
+  color: #777;
+  font-size: 12px;
+}
+
+.fd-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 6px;
+  font-size: 12px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+
+.fd-item:hover {
+  background: #f0f6fc;
+}
+
+.fd-item.selected {
+  background: linear-gradient(180deg, #f2f7fd, #cde4f7);
+  border-color: #a8c8e8;
+}
+
+.fd-item-icon {
+  display: flex;
+  flex: none;
+}
+
+.fd-footer {
+  padding: 8px 10px 10px;
+}
+
+.fd-name-row,
+.fd-type-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.fd-name-row span,
+.fd-type-row > span:first-child {
+  width: 76px;
+  flex: none;
+  text-align: right;
+  color: #333;
+}
+
+.fd-name {
+  flex: 1;
+  height: 24px;
+  padding: 0 8px;
+  font-size: 12px;
+  border: 1px solid #98a8b8;
+  border-radius: 3px;
+  outline: none;
+  background: #fff;
+}
+
+.fd-name:focus {
+  border-color: #5a93c4;
+}
+
+.fd-type {
+  color: #555;
+}
+
+.fd-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.fd-btn {
+  min-width: 76px;
+  height: 24px;
+  font-size: 12px;
+  color: #1e1e1e;
+  border: 1px solid #707070;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f2f2f2, #ebebeb 45%, #dddddd 50%, #cfcfcf);
+}
+
+.fd-btn:hover {
+  border-color: #3c7fb1;
+  background: linear-gradient(180deg, #eaf6fd, #d9f0fc 45%, #bee6fd 50%, #a7d9f5);
+}
+
+.fd-btn.primary {
+  border-color: #2c628b;
+}
+
+.fd-confirm {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(240, 240, 240, 0.6);
+}
+
+.fd-confirm-box {
+  width: 300px;
+  padding: 14px;
+  border: 1px solid rgba(20, 40, 66, 0.85);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+}
+
+.fd-confirm-text {
+  font-size: 12px;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}

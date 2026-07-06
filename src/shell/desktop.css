@@ -1,0 +1,8 @@
+.desktop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background:
+    url('../assets/wallpaper.jpg') center / cover no-repeat,
+    linear-gradient(180deg, #2f77b8, #092d5e);
+}
