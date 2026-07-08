@@ -1,0 +1,159 @@
+.sol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #0a6c0a;
+}
+
+.sol-board-wrap {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+
+.sol-board {
+  position: relative;
+  height: 100%;
+  min-height: 430px;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 0%, rgba(255, 255, 255, 0.08), transparent 60%),
+    linear-gradient(180deg, #0f7d13, #085c0b);
+  user-select: none;
+}
+
+.sol-slot {
+  position: absolute;
+  border-radius: 5px;
+}
+
+.sol-slot.empty {
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+}
+
+.sol-slot.tableau {
+  height: auto;
+}
+
+.sol-recycle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 30px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.sol-found-glyph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.sol-stack-card {
+  position: absolute;
+}
+
+.sol-card {
+  border-radius: 5px;
+  box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.sol-card.face {
+  position: relative;
+  background: #fff;
+  border: 1px solid #9aa4ae;
+  color: #1a1a1a;
+}
+
+.sol-card.face.red {
+  color: #cf1220;
+}
+
+.sol-corner {
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+.sol-corner.flip {
+  top: auto;
+  left: auto;
+  bottom: 3px;
+  right: 5px;
+  transform: rotate(180deg);
+}
+
+.sol-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+}
+
+.sol-card.back {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.14) 0 4px,
+      transparent 4px 8px
+    ),
+    linear-gradient(135deg, #2d63b8, #1a3f7e);
+  border: 1px solid #fff;
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.sol-drag {
+  position: absolute;
+  z-index: 50;
+  pointer-events: none;
+  filter: drop-shadow(3px 4px 5px rgba(0, 0, 0, 0.45));
+}
+
+.sol-win-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.sol-win-banner {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  z-index: 60;
+  padding: 12px 26px;
+  font-size: 17px;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  background: rgba(6, 46, 10, 0.82);
+}
+
+.sol-status {
+  flex: none;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  height: 22px;
+  padding: 0 12px;
+  font-size: 11px;
+  color: #333;
+  background: linear-gradient(180deg, #f4f6f8, #e8ebee);
+  border-top: 1px solid #d8dde3;
+}
