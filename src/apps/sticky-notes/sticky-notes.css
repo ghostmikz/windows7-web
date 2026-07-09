@@ -1,0 +1,56 @@
+.sn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sn-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 22px;
+  padding: 0 4px;
+}
+
+.sn-btn {
+  width: 20px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.55);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+}
+
+.sn-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.sn-spacer {
+  flex: 1;
+}
+
+.sn-text {
+  flex: 1;
+  min-height: 0;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 8px 10px;
+  font-family: 'Segoe Print', 'Comic Sans MS', 'Segoe UI', cursive;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #333;
+}
+
+.sn-empty {
+  padding: 12px;
+  font-size: 12px;
+}
