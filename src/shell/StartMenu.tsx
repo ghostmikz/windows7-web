@@ -17,6 +17,11 @@ import { openFSNode } from './openNode';
 import { useShell } from './shellStore';
 import startOrbPng from '../assets/icons/start-orb.png';
 import windows7Png from '../assets/icons/windows7.png';
+import docsIcon from '../assets/icons/sf-documents.png';
+import picturesIcon from '../assets/icons/sf-pictures.png';
+import musicIcon from '../assets/icons/sf-music.png';
+import computerIcon from '../assets/icons/sf-computer.png';
+import controlPanelIcon from '../assets/icons/control-panel.png';
 import './start-menu.css';
 
 /* ---------- Aero orb ---------- */
@@ -149,12 +154,12 @@ export function UserAvatar({ size }: { size: number }) {
   );
 }
 
-const RIGHT_LINKS: { label: string; path?: string; app?: string; sep?: boolean }[] = [
-  { label: 'Documents', app: 'explorer', path: 'C:\\Users\\User\\Documents' },
-  { label: 'Pictures', app: 'explorer', path: 'C:\\Users\\User\\Pictures' },
-  { label: 'Music', app: 'explorer', path: 'C:\\Users\\User\\Music' },
-  { label: 'Computer', app: 'explorer', path: 'C:\\', sep: true },
-  { label: 'Control Panel', app: 'control-panel' },
+const RIGHT_LINKS: { label: string; path?: string; app?: string; sep?: boolean; icon: string }[] = [
+  { label: 'Documents', app: 'explorer', path: 'C:\\Users\\User\\Documents', icon: docsIcon },
+  { label: 'Pictures', app: 'explorer', path: 'C:\\Users\\User\\Pictures', icon: picturesIcon },
+  { label: 'Music', app: 'explorer', path: 'C:\\Users\\User\\Music', icon: musicIcon },
+  { label: 'Computer', app: 'explorer', path: 'C:\\', sep: true, icon: computerIcon },
+  { label: 'Control Panel', app: 'control-panel', icon: controlPanelIcon },
 ];
 
 export function StartMenu() {
@@ -313,7 +318,8 @@ export function StartMenu() {
               <div key={link.label}>
                 {link.sep && <div className="sm-right-sep" />}
                 <div className="sm-link" onClick={() => openLink(link)}>
-                  {link.label}
+                  <img className="sm-link-icon" src={link.icon} alt="" draggable={false} />
+                  <span className="sm-link-label">{link.label}</span>
                 </div>
               </div>
             ))}
