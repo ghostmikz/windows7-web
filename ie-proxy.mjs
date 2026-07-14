@@ -6,6 +6,11 @@
 // will display it. Injected script makes in-frame links/searches navigate
 // through the proxy too, and reports the page title + URL back to the app.
 
+import { spawn } from 'node:child_process';
+import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
 const BROWSER_UA =
   'Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 ' +
   '(KHTML, like Gecko) Chrome/120.0 Safari/537.36';
@@ -222,6 +227,157 @@ async function handleYtSearch(req, res) {
   }
 }
 
+/* -------------------------------------------------------------------------
+   Code runner: compiles/runs code with the machine's real local toolchain
+   (gcc, g++, python3, node, java) via a localhost-only dev-server endpoint.
+   The browser cannot execute binaries, but this Node process can.
+   ------------------------------------------------------------------------- */
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let data = '';
+    req.on('data', (c) => {
+      data += c;
+      if (data.length > 4_000_000) {
+        reject(new Error('body too large'));
+        req.destroy();
+      }
+    });
+    req.on('end', () => resolve(data));
+    req.on('error', reject);
+  });
+}
+
+function runCmd(cmd, args, { cwd, input = '', timeout = 10000, cap = 262144 } = {}) {
+  return new Promise((resolve) => {
+    let child;
+    try {
+      child = spawn(cmd, args, { cwd });
+    } catch (e) {
+      resolve({ stdout: '', stderr: String(e && e.message), code: 127, timedOut: false });
+      return;
+    }
+    let out = '';
+    let err = '';
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      child.kill('SIGKILL');
+    }, timeout);
+    child.stdout.on('data', (d) => {
+      if (out.length < cap) out += d;
+    });
+    child.stderr.on('data', (d) => {
+      if (err.length < cap) err += d;
+    });
+    child.on('error', (e) => {
+      clearTimeout(timer);
+      resolve({ stdout: out, stderr: (err ? err + '\n' : '') + e.message, code: 127, timedOut });
+    });
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      resolve({ stdout: out, stderr: err, code, timedOut });
+    });
+    if (input) child.stdin.write(input);
+    child.stdin.end();
+  });
+}
+
+async function runInterpreted(dir, file, code, cmd, args, stdin) {
+  await writeFile(join(dir, file), code);
+  const r = await runCmd(cmd, [...args, file], { cwd: dir, input: stdin });
+  if (r.code === 127)
+    return { ok: false, stage: 'run', stdout: '', stderr: `${cmd}: command not found on this machine.`, exitCode: 127 };
+  return { ok: r.code === 0 && !r.timedOut, stage: 'run', stdout: r.stdout, stderr: r.stderr, exitCode: r.code, timedOut: r.timedOut };
+}
+
+async function runCompiled(dir, srcFile, code, compiler, compileArgs, stdin) {
+  await writeFile(join(dir, srcFile), code);
+  const c = await runCmd(compiler, compileArgs, { cwd: dir, timeout: 25000 });
+  if (c.code === 127)
+    return { ok: false, stage: 'compile', stdout: '', stderr: `${compiler}: compiler not found on this machine.`, exitCode: 127 };
+  if (c.code !== 0 || c.timedOut)
+    return {
+      ok: false,
+      stage: 'compile',
+      stdout: c.stdout,
+      stderr: c.timedOut ? 'Compilation timed out.' : c.stderr,
+      exitCode: c.code || 1,
+    };
+  const r = await runCmd(join(dir, 'prog'), [], { cwd: dir, input: stdin });
+  return { ok: r.code === 0 && !r.timedOut, stage: 'run', stdout: r.stdout, stderr: r.stderr, exitCode: r.code, timedOut: r.timedOut };
+}
+
+const RUNNERS = {
+  c: (d, code, i) => runCompiled(d, 'main.c', code, 'gcc', ['main.c', '-O2', '-o', 'prog', '-lm'], i),
+  cpp: (d, code, i) => runCompiled(d, 'main.cpp', code, 'g++', ['-std=c++17', '-O2', 'main.cpp', '-o', 'prog'], i),
+  py: (d, code, i) => runInterpreted(d, 'main.py', code, 'python3', [], i),
+  js: (d, code, i) => runInterpreted(d, 'main.js', code, 'node', [], i),
+  java: async (d, code, i) => {
+    const m = code.match(/public\s+class\s+([A-Za-z_$][\w$]*)/);
+    const cls = m ? m[1] : 'Main';
+    await writeFile(join(d, cls + '.java'), code);
+    const c = await runCmd('javac', [cls + '.java'], { cwd: d, timeout: 30000 });
+    if (c.code === 127) return { ok: false, stage: 'compile', stdout: '', stderr: 'javac not found on this machine.', exitCode: 127 };
+    if (c.code !== 0 || c.timedOut)
+      return { ok: false, stage: 'compile', stdout: c.stdout, stderr: c.timedOut ? 'Compilation timed out.' : c.stderr, exitCode: c.code || 1 };
+    const r = await runCmd('java', [cls], { cwd: d, input: i, timeout: 15000 });
+    return { ok: r.code === 0 && !r.timedOut, stage: 'run', stdout: r.stdout, stderr: r.stderr, exitCode: r.code, timedOut: r.timedOut };
+  },
+};
+
+const EXT_LANG = {
+  c: 'c', h: 'c',
+  cpp: 'cpp', cc: 'cpp', cxx: 'cpp', 'c++': 'cpp', hpp: 'cpp', hxx: 'cpp',
+  py: 'py',
+  js: 'js', mjs: 'js', cjs: 'js',
+  java: 'java',
+};
+
+async function handleRun(req, res) {
+  res.setHeader('content-type', 'application/json; charset=utf-8');
+  if (req.method !== 'POST') {
+    res.statusCode = 405;
+    res.end('{"ok":false,"stderr":"POST only"}');
+    return;
+  }
+  let body;
+  try {
+    body = JSON.parse(await readBody(req));
+  } catch {
+    res.statusCode = 400;
+    res.end('{"ok":false,"stderr":"bad request"}');
+    return;
+  }
+  const ext = String(body.ext || '').toLowerCase();
+  const lang = EXT_LANG[ext];
+  const runner = lang && RUNNERS[lang];
+  if (!runner) {
+    res.end(
+      JSON.stringify({
+        ok: false,
+        stage: 'run',
+        stderr: `Can't run .${ext} files. Supported: C, C++, Python, JavaScript, Java.`,
+        exitCode: 1,
+      }),
+    );
+    return;
+  }
+  const started = Date.now();
+  let dir;
+  try {
+    dir = await mkdtemp(join(tmpdir(), 'w7run-'));
+    const result = await runner(dir, String(body.code || ''), String(body.stdin || ''));
+    result.durationMs = Date.now() - started;
+    result.lang = lang;
+    res.end(JSON.stringify(result));
+  } catch (e) {
+    res.end(JSON.stringify({ ok: false, stage: 'run', stderr: String(e && e.message), exitCode: 1 }));
+  } finally {
+    if (dir) rm(dir, { recursive: true, force: true }).catch(() => {});
+  }
+}
+
 /** Vite plugin: serves the IE proxy + YouTube search in dev and preview. */
 export function ieProxy() {
   const mw = (server) => {
@@ -236,6 +392,13 @@ export function ieProxy() {
         res.statusCode = 200;
         res.setHeader('content-type', 'application/json');
         res.end('{"videos":[]}');
+      });
+    });
+    server.middlewares.use('/__run', (req, res) => {
+      handleRun(req, res).catch(() => {
+        res.statusCode = 500;
+        res.setHeader('content-type', 'application/json');
+        res.end('{"ok":false,"stderr":"runner error"}');
       });
     });
   };
