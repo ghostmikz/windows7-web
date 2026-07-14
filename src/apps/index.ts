@@ -8,6 +8,7 @@ import './ie/InternetExplorer';
 import './minesweeper/Minesweeper';
 import './solitaire/Solitaire';
 import './chess/Chess';
+import './vscode/VSCode';
 import './wmp/MediaPlayer';
 import './control-panel/ControlPanel';
 import './cmd/CommandPrompt';
